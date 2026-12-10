@@ -29,7 +29,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .prog{position:fixed;top:0;left:0;right:0;height:4px;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:70}
 .mgg{overflow-x:clip}
 .mgg img{max-width:100%;display:block}
-.mgg h1,.mgg h2,.mgg h3,.pc,.st b,.bt b,.big,.rl b,.sg,.fn div,.sp h3{font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;letter-spacing:-.035em}
+.mgg h1,.mgg h2,.mgg h3,.pc,.st b,.bt b,.big,.rl b,.fn div{font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;letter-spacing:-.035em}
 .mgg h1,.mgg h2,.mgg h3{line-height:1.05;margin:0 0 .5em;font-weight:800}
 .mgg h1{font-size:clamp(2.35rem,5.6vw,4.9rem);line-height:.98;max-width:13ch}
 .mgg h2{font-size:clamp(2rem,4.8vw,3.8rem);line-height:1.02;max-width:20ch}
@@ -37,8 +37,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .mgg p{margin:0 0 1em;max-width:62ch}
 .mgg em{font-style:normal;color:var(--or)}
 .w{width:min(1180px,100% - 40px);margin:auto}
-.s{padding:clamp(56px,8.5vw,112px) 0}
+.s{padding:clamp(44px,6.5vw,76px) 0}
+.s:not(.dk) + .s:not(.dk){padding-top:0}
+.s > .w > :last-child{margin-bottom:0}
 .dk{background:var(--navy);color:#F3F4F6;--ink:#F3F4F6;--mut:#A8B3C5;--card:var(--navy2);--line:#26344f;border-radius:26px;margin-left:clamp(6px,1.4vw,18px);margin-right:clamp(6px,1.4vw,18px)}
+.dk + .dk{margin-top:clamp(16px,3vw,28px)}
 .mut{color:var(--mut)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:14px}
 
@@ -74,7 +77,7 @@ a,button,summary{min-height:44px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 10px}
 .gw{position:absolute;right:-3%;top:2%;font:800 clamp(5rem,21vw,16.5rem)/.8 'Bricolage Grotesque',sans-serif;-webkit-text-stroke:2px var(--line);color:transparent;pointer-events:none;white-space:nowrap;z-index:0}
 
-/* Portrait Frame — Proper Cutout Blending */
+/* Portrait Frame */
 .pf{position:relative;aspect-ratio:1;max-width:480px;margin-left:auto;width:100%;z-index:1}
 .pf::before{content:"";position:absolute;inset:5% -3% -3% 10%;background:var(--or);border-radius:34px 150px 34px 34px}
 .pf .fr{position:absolute;inset:0 0 0 4%;background:radial-gradient(circle at 50% 35%,#FBF6F0 0%,#EFE5D8 100%);border-radius:34px 150px 34px 34px;overflow:hidden;border:1px solid rgba(11,18,32,.08);animation:rise 1.05s .2s both cubic-bezier(.2,.8,.2,1);display:flex;align-items:flex-end;justify-content:center}
@@ -100,16 +103,11 @@ a,button,summary{min-height:44px}
 .mq2 div{display:inline-block;animation:mq 45s linear infinite reverse}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-.preview-notice{max-width:1180px;width:min(1180px,100% - 40px);margin:20px auto 38px;padding:10px 18px;font-size:12.5px;font-weight:700;color:#805022;background:#fff0d9;border:1px solid #e4c99b;border-radius:10px;position:relative;z-index:5}
-
-/* Stats Ribbon */
-.w[aria-label]{margin-top:-12px;position:relative;z-index:3}
-.st{display:grid;grid-template-columns:repeat(6,1fr);background:var(--navy);color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 44px -18px rgba(11,18,32,.35)}
-.st div{padding:26px 16px;border-left:1px solid #26344f}
-.st div:first-child{border-left:0}
-.st b{display:block;font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.03em;color:#fff;transition:color .3s}
-.st div:hover b{color:var(--or)}
-.st span{font-size:.8rem;color:#A8B3C5;display:block;margin-top:4px;line-height:1.35}
+/* Conversion Banner Box */
+.w[aria-label]{margin-top:24px;position:relative;z-index:3}
+.st{display:grid;grid-template-columns:1fr;background:var(--navy);color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 44px -18px rgba(11,18,32,.35);text-align:center}
+.st div{padding:28px 24px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.st b{display:block;font-size:clamp(1.85rem,3.6vw,2.85rem);letter-spacing:-.03em;color:var(--or);line-height:1.1}
 
 /* Problem Section */
 .pl{list-style:none;padding:0;margin:30px 0}
@@ -119,25 +117,21 @@ a,button,summary{min-height:44px}
 .big{font-size:clamp(1.45rem,3.4vw,2.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;max-width:25ch}
 .fw{transition:opacity .25s}
 
-/* Bento Proof Grid */
-.bn{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:34px}
-.bt{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:270px;gap:12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:transform .25s,border-color .25s;position:relative;overflow:hidden}
-.bt:hover{transform:translateY(-4px);border-color:var(--or)}
-.bt.w3{grid-column:span 3}.bt.w2{grid-column:span 2}.bt.w6{grid-column:span 6;min-height:220px}
-.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
-.bt b{font-size:clamp(2.1rem,4.2vw,3.4rem);letter-spacing:-.04em;color:#34D399;line-height:1;display:block;margin-bottom:4px}
-.bt strong{display:block;font-size:1.05rem;color:#fff}
-.bt small{color:var(--mut);font-size:.82rem}
-.bt .vz{width:100%;height:90px;margin:auto 0 0}
-.bt .vz.r{height:102px}
-.bt .proof-img-wrap{width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#09111E}
-.bt .proof-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.vz path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s .3s}
-.in .vz path[pathLength]{stroke-dashoffset:0}
+/* Proof Room — Multiple Instagram Reels Insights Images */
+.ins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.ins-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:transform .25s,border-color .25s}
+.ins-card:hover{transform:translateY(-4px);border-color:var(--or)}
+.ins-frame{width:100%;aspect-ratio:4/5;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#0E182B 0%,#182947 100%);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.ins-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.ins-placeholder{color:#A8B3C5;font-size:.84rem;line-height:1.45}
+.ins-placeholder strong{display:block;color:#fff;font-size:.98rem;margin-bottom:4px}
+.ins-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 4px}
+.ins-foot strong{font-size:.92rem;color:#fff}
+.ins-foot span{font-size:.76rem;color:var(--mut)}
 .tag{font-size:.74rem;font-weight:800;color:#34D399;background:rgba(14,138,95,.16);padding:4px 10px;border-radius:99px;display:inline-block}
 .light-tag{color:var(--gr);background:#E3F5EE}
 
-/* Top 10 Coaches Horizontal Scroller */
+/* Active Portfolio Horizontal Scroller + Mini Followers Increment Graph */
 .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 .filter-bar button{min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 .86rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s}
 .filter-bar button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -145,7 +139,7 @@ a,button,summary{min-height:44px}
 .scroll-controls button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;transition:border-color .2s}
 .scroll-controls button:hover{border-color:var(--or)}
 .sc{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 24px;margin:14px -20px 0;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.sc>*{scroll-snap-align:start;flex:0 0 min(320px,82vw)}
+.sc>*{scroll-snap-align:start;flex:0 0 min(325px,83vw)}
 .cc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,border-color .25s}
 .cc:hover{border-color:var(--or);transform:translateY(-4px)}
 .cc:nth-child(2n){margin-top:22px}
@@ -155,44 +149,26 @@ a,button,summary{min-height:44px}
 .bar{height:8px;border-radius:9px;background:var(--line);margin:6px 0 10px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gr);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
 .bar.o i{background:var(--mut)}
+.mini-graph{margin:10px 0 4px;padding:10px 12px 6px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.mini-graph-head{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;font-weight:700;color:var(--mut);margin-bottom:4px}
+.mini-graph-head b{color:var(--gr)}
+.mini-graph svg{width:100%;height:42px;display:block;overflow:visible}
 
-/* Before-After Slider & Timeline */
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.bas{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--navy2);border:1px solid var(--line);user-select:none;touch-action:pan-y}
-.bas>div.layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
-.bas .bf{background:#233049;clip-path:inset(0 50% 0 0)}
-.bas .af{background:linear-gradient(160deg,#0E2F26 0%,#142138 100%)}
-.bas .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
-.bas .layer-card{position:relative;z-index:2;background:rgba(11,18,32,.84);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px 20px;max-width:260px}
-.bas .img-pill{position:absolute;top:14px;z-index:3;font-size:.72rem;font-weight:800;padding:5px 12px;border-radius:99px;background:rgba(11,18,32,.86);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px)}
-.bas .bf .img-pill{left:14px;color:#FF9C76}
-.bas .af .img-pill{right:14px;color:#34D399}
-.bas input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:5}
-.bas .ln{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--or);pointer-events:none;z-index:4}
-.bas .ln::after{content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
-.tl li{position:relative;padding:0 0 22px 18px;font-weight:700}
-.tl li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--or)}
-.tl small{display:block;color:var(--mut);font-weight:400}
-
-/* Viral Instagram-Style Reels */
-.rl{display:block;flex:0 0 min(290px,74vw);aspect-ratio:9/16;border-radius:26px;background:radial-gradient(120% 60% at 50% 0%,hsl(var(--h) 70% 38%/.55),transparent 60%),linear-gradient(170deg,hsl(var(--h) 45% 20%),hsl(var(--h) 40% 8%));color:#fff;padding:14px;position:relative;overflow:hidden;box-shadow:0 24px 50px -24px #000a;border:1px solid #ffffff22;text-align:left;font:inherit;cursor:pointer;transition:transform .3s}
-.rl::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,14,26,.92) 0%,rgba(8,14,26,.35) 52%,rgba(8,14,26,.18) 100%);z-index:1;pointer-events:none}
-.rl img.rl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:0}
-.rl.in:hover{transform:translateY(-8px) rotate(-1deg)}
-.rl.big{width:min(320px,80vw);margin:auto;flex:none}
-.seg{display:flex;gap:4px;position:relative;z-index:2}.seg u{flex:1;height:3px;border-radius:3px;background:#fff4;overflow:hidden;position:relative}
-.seg u:first-child::after{content:"";position:absolute;inset:0;background:#fff;transform:translateX(-100%);transition:transform 6s linear}
-.rl.in .seg u:first-child::after,.big .seg u:first-child::after{transform:none}
-.rail{position:absolute;right:12px;bottom:145px;display:grid;gap:8px;z-index:2;justify-items:end}
-.rail b{width:auto;min-width:48px;padding:6px 10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;background:rgba(11,18,32,.65);backdrop-filter:blur(6px);border-radius:99px;font-size:.76rem;border:1px solid rgba(255,255,255,.16)}
-.rl .pl2{position:absolute;left:50%;top:40%;margin:-29px 0 0 -29px;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:1.3rem;z-index:2}
-.rl .lb{position:absolute;left:14px;top:28px;z-index:2;background:var(--or);font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:99px}
-.cap{position:absolute;left:14px;right:64px;bottom:14px;display:flex;flex-direction:column;gap:2px;z-index:2}
-.cap b{font-size:2.7rem;line-height:1}
-.cap small{opacity:.9;font-size:.78rem}
-.cap i{font-style:normal;font-weight:700;margin-top:6px;font-size:.9rem}
-.cap span{opacity:.88;font-size:.8rem;line-height:1.35}
+/* On-Site Embedded Reels Player Cards */
+.rl{display:flex;flex-direction:column;flex:0 0 min(320px,84vw);height:560px;border-radius:22px;background:#0B1220;color:#fff;position:relative;overflow:hidden;box-shadow:0 24px 50px -24px rgba(11,18,32,.45);border:1px solid #26344f;transition:transform .25s,border-color .25s}
+.rl.in:hover{transform:translateY(-4px);border-color:var(--or)}
+.rl-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;background:#0B1220;border-bottom:1px solid #1E2C45;flex-shrink:0}
+.rl-views-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(14,138,95,.22);border:1px solid rgba(52,211,153,.35);color:#34D399;padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.rl-badge{background:var(--or);color:#fff;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.rl-media{position:relative;flex:1;width:100%;background:#050911;overflow:hidden}
+.rl-media iframe,.rl-media video{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.rl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#0B1220;border-top:1px solid #1E2C45;flex-shrink:0}
+.rl-foot-meta b{display:block;font-size:1.15rem;line-height:1.1;color:#fff}
+.rl-foot-meta span{font-size:.74rem;color:#9AA4B5}
+.rl-expand{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid #334463;background:#142138;color:#fff;font:700 .75rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.rl-expand:hover{background:var(--or);border-color:var(--or)}
+.rl-modal-frame{width:100%;aspect-ratio:9/15;max-height:72vh;border-radius:14px;overflow:hidden;background:#050911;border:1px solid var(--line)}
+.rl-modal-frame iframe,.rl-modal-frame video{width:100%;height:100%;border:0;display:block}
 
 /* First 30 Days Funnel */
 .fn{display:grid;gap:10px;margin:34px 0}
@@ -200,15 +176,6 @@ a,button,summary{min-height:44px}
 .fn div span:last-child{text-align:right;flex-shrink:0}
 .fn div:nth-child(2){background:#e5561f}.fn div:nth-child(3){background:#c94817}.fn div:nth-child(4){background:#8f4a2d}.fn div:nth-child(5){background:var(--gr)}
 .note{font-size:.85rem;color:var(--mut);max-width:72ch}
-
-/* Growth Dashboard */
-.db{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);margin-top:30px}
-.ct{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.ct button,.tab{min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 .86rem 'Plus Jakarta Sans';cursor:pointer}
-.ct button[aria-pressed=true],.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.dg{display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:center}
-.pc{font-size:clamp(2.8rem,6.5vw,5rem);font-weight:800;color:var(--gr);letter-spacing:-.04em;line-height:1}
-svg.ch{width:100%;height:auto;overflow:visible}
 
 /* WhatsApp Proof Cards */
 .wa{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
@@ -221,10 +188,9 @@ svg.ch{width:100%;height:auto;overflow:visible}
 .wa-hd{background:#075E54;color:#fff;padding:8px 12px;font-size:.76rem;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 .wa-bd{padding:12px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:.8rem;color:#111B21;min-height:185px}
 .wa-in{background:#fff;padding:8px 10px;border-radius:0 10px 10px 10px;max-width:90%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.wa-out{background:#D9FDD3;padding:8px 10px;border-radius:10px 0 10px 10px;max-width:85%;align-self:flex-end;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .wa-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;flex-wrap:wrap;gap:6px}
 
-/* Services + System + Timeline */
+/* Services (Complete Growth Ecosystem) + Timeline */
 .sv{border-top:1px solid var(--line)}
 .sv summary{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-weight:800;font-size:clamp(1.12rem,2.3vw,1.5rem);cursor:pointer;list-style:none;transition:color .25s,padding .25s}
 .sv summary:hover{color:var(--or);padding-left:10px}
@@ -232,40 +198,18 @@ svg.ch{width:100%;height:auto;overflow:visible}
 .sv[open] summary::after{content:"−"}
 .sv p{padding-bottom:6px}.sv small{display:block;padding-bottom:20px;color:var(--mut)}
 
-.sy{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;margin-top:34px}
-.sy .tabs{display:grid;gap:8px}
-.sy .tab{text-align:left;border-radius:14px;color:#F3F4F6;border-color:#26344f}
-.sy .tab[aria-selected=true]{background:var(--or);border-color:var(--or);color:#fff}
-.sp{background:var(--navy2);border:1px solid var(--line);border-radius:20px;padding:28px;min-height:230px;display:flex;flex-direction:column;justify-content:center}
-.sp h3{font-size:1.8rem}
-.pg{height:5px;background:#26344f;border-radius:4px;margin-top:20px}.pg i{display:block;height:100%;background:var(--or);width:0;transition:width .5s;border-radius:4px}
-
 .wk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
 .wk div{padding:22px 18px 20px 0;border-top:3px solid var(--or)}.wk div:nth-child(2){margin-top:20px}.wk div:nth-child(3){margin-top:40px}.wk div:nth-child(4){margin-top:60px}
 
-/* Comparison Table */
-.cm{width:100%;border-collapse:collapse;margin-top:30px;font-size:.98rem}
-.cm th,.cm td{text-align:left;padding:16px 14px;border-top:1px solid var(--line);vertical-align:top}
-.cm th{font-size:.85rem;color:var(--mut)}.cm td:nth-child(3){font-weight:700;color:#34D399}
-.tw{overflow-x:auto}
-
-/* Founder, Fit, FAQ, Closing */
+/* Founder, Strategy Call, Closing */
 .mt{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,70px);align-items:center}
 .mt .ph1{aspect-ratio:1;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#FBF6F0 0%,#EFE5D8 100%);border:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center}
 .mt .ph1 img{width:100%;height:100%;object-fit:contain;object-position:bottom center;mix-blend-mode:multiply}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}.pills span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:.84rem;font-weight:700}
 
-.fit{display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
-.fit ul{padding:0;margin:0;list-style:none}.fit li{padding:12px 0 12px 30px;border-top:1px solid var(--line);position:relative}
-.fit .y li::before{content:"✓";position:absolute;left:0;color:#34D399;font-weight:800}
-.fit .n li::before{content:"✕";position:absolute;left:0;color:var(--or);font-weight:800}
-
-.faq details{border-top:1px solid var(--line)}.faq summary{padding:18px 0;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:12px;list-style:none}.faq summary::after{content:"+";color:var(--or);font-size:1.4rem}.faq details[open] summary::after{content:"–"}.faq details p{padding-bottom:14px;color:var(--mut)}
-
 .fin{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .fin .rd{width:min(360px,78%);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#FBF6F0 0%,#EFE5D8 100%);border:8px solid var(--or);margin:auto;display:flex;align-items:flex-end;justify-content:center}
 .fin .rd img{width:100%;height:100%;object-fit:cover;object-position:center 15%;mix-blend-mode:multiply}
-.sg{font-weight:800;margin-top:26px;line-height:1.4}.sg small{display:block;font-weight:400;color:var(--mut)}
 
 footer{padding:36px 0 40px;font-size:.85rem;color:var(--mut);border-top:1px solid var(--line)}
 footer a{color:var(--ink);margin-right:14px;display:inline-block;padding:10px 0;text-decoration:none;font-weight:600}
@@ -282,15 +226,14 @@ footer a:hover{color:var(--or)}
 
 @media (max-width:860px){
   body{font-size:16px;padding-bottom:78px}
-  .hg,.ba,.dg,.sy,.mt,.fit,.fin{grid-template-columns:1fr}
+  .hg,.mt,.fin{grid-template-columns:1fr}
   .hg{min-height:0}
   .mgg h1{font-size:clamp(2.15rem,9vw,3.4rem);max-width:15ch}
   .pf{margin:12px auto 0;max-width:340px}
   .gw{top:auto;bottom:10%;right:-10%}
-  .tr,.st{grid-template-columns:1fr 1fr}
-  .st div:nth-child(odd){border-left:0}
-  .bn{grid-template-columns:1fr 1fr}
-  .bt,.bt.w3,.bt.w2,.bt.w6{grid-column:span 2;min-height:240px}
+  .tr{grid-template-columns:1fr 1fr}
+  .st div{padding:22px 18px}
+  .ins-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .wk{grid-template-columns:1fr}.wk div,.wk div:nth-child(n){margin-top:0}
   .wa{grid-template-columns:1fr 1fr;gap:14px}
   .wa-card:nth-child(odd),.wa-card:nth-child(even){transform:none}
@@ -299,16 +242,17 @@ footer a:hover{color:var(--or)}
   .hero .ctas .btn{width:100%}
   .chip.a{left:0}.chip.b{right:0}.rb{right:0}.fin .rd{order:-1}
   .fn div{font-size:.86rem;padding:12px 14px}
+  .rl{height:510px}
 }
 @media (max-width:480px){
-  .wa{grid-template-columns:1fr}
+  .wa,.ins-grid{grid-template-columns:1fr}
   .hero .und{white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv,.js-ready .rv:not(.in){opacity:1;transform:none}
   .wd>span,.js-ready .wd>span{transform:none}
-  .fw{opacity:1!important}.und path,.vz path[pathLength]{stroke-dashoffset:0}
+  .fw{opacity:1!important}.und path{stroke-dashoffset:0}
 }
 </style>
 </head>
@@ -334,14 +278,10 @@ footer a:hover{color:var(--or)}
 
       <div class="gw" aria-hidden="true">GROWTH</div>
       <div class="pf">
-        <!-- <div class="fr">
-          <img data-p width="1080" height="1080" alt="Gaurav, Founder of BetaPixel.in and Growth Partner for Health & Wellness Coaches" fetchpriority="high">
-          <div class="pf-empty" id="pfEmpty" hidden>Apni image URL <code>CONFIG.portraitUrl</code> mein paste karein</div>
-        </div> -->
         <div class="fr">
-  <img data-p src="download.webp" width="1080" height="1080" alt="Gaurav, Founder of BetaPixel.in and Growth Partner for Health & Wellness Coaches" fetchpriority="high">
-  <div class="pf-empty" id="pfEmpty" hidden><code>download.webp</code> load nahi hui — check karein ki file same folder mein hai.</div>
-</div>
+          <img data-p src="download.webp" width="1080" height="1080" alt="Gaurav, Founder of BetaPixel.in and Growth Partner for Health & Wellness Coaches" fetchpriority="high">
+          <div class="pf-empty" id="pfEmpty" hidden><code>download.webp</code> load nahi hui — check karein ki file same folder mein hai ya <code>CONFIG.portraitUrl</code> update karein.</div>
+        </div>
         <svg class="rb" viewBox="0 0 120 120" aria-hidden="true">
           <defs><path id="cp" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
           <g><text><textPath href="#cp">9 YEARS • BETAPIXEL • GROWTH PARTNER • </textPath></text></g>
@@ -354,9 +294,9 @@ footer a:hover{color:var(--or)}
     </div>
 
     <div class="tr">
-      <div>9+ Years Industry Experience</div>
-      <div>Founder of BetaPixel.in</div>
-      <div>Health &amp; Wellness Specialist</div>
+      <div>9+ Years Experience</div>
+      <div>Founder of BetaPixel</div>
+      <div>Health &amp; Wellness</div>
       <div>Branding to Paid Conversion</div>
     </div>
   </div>
@@ -364,130 +304,64 @@ footer a:hover{color:var(--or)}
 
 <!-- MARQUEE -->
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
-<br><br>
-<!-- 2. KEY NUMBERS -->
-<section class="w" aria-label="Key numbers">
-  <div class="st" id="stats"></div>
+
+<!-- 2. MONTHLY PAID CLIENT CONVERSION BANNER -->
+<section class="w" aria-label="Monthly conversion focus">
+  <div class="st" id="stats">
+    <div><b>Monthly Min 15 to Max 20+ Paid Clients</b></div>
+  </div>
 </section>
 
-<!-- 3. PROOF ROOM (BENTO GRID) -->
+<!-- 3. THE PROOF ROOM (MULTIPLE INSTAGRAM REELS INSIGHTS IMAGES) -->
 <div class="mq2" aria-hidden="true"><div>Brand ✦ Views ✦ Leads ✦ Clients ✦ Brand ✦ Views ✦ Leads ✦ Clients ✦ </div></div>
 <section class="s dk" id="results">
   <div class="w">
     <span class="eyebrow">The Proof Room</span>
     <h2>Baaton Se Nahi. Results Se Samajhiye.</h2>
-    <p class="mut">Har successful coach transformation ke peeche right positioning, viral hooks aur ek structured lead funnel hota hai. Kisi bhi card par tap karke zoom karein.</p>
-    <div class="bn" id="proof"></div>
+    <p class="mut">Instagram Reels ke real insights screenshots—views, non-follower reach aur consultation enquiries ek saath. Zoom karne ke liye kisi bhi insight par tap karein.</p>
+    <div class="ins-grid" id="proof"></div>
     <p style="margin-top:28px"><button class="btn" data-cta="results">Book a Consultation →</button></p>
   </div>
 </section>
 
-<!-- 4. TOP 10 ACTIVE CLIENT PROFILES -->
+<!-- 4. ACTIVE PORTFOLIO (WITH FOLLOWER INCREMENT MINI GRAPH) -->
 <section class="s" id="clientsSec">
   <div class="w">
-    <span class="eyebrow">Top 10 Active Portfolio</span>
-    <h2>Top 10 Health &amp; Wellness Profiles Jinhe Hum Abhi Grow Kar Rahe Hain.</h2>
-    <p class="mut">Swipe karke sabhi 10 profiles dekhein. Kisi bhi coach par tap karke unki growth journey aur screenshots dekhein.</p>
+    <span class="eyebrow">Active Portfolio</span>
+    <h2>Health &amp; Wellness Profiles Jinhe Hum Abhi Grow Kar Rahe Hain.</h2>
+    <p class="mut">Swipe karke active profiles dekhein. Har card mein follower growth graph aur profile link dekhne ke liye tap karein.</p>
     <div class="filter-bar" id="cFilters">
-      <button type="button" data-f="all" aria-pressed="true">All 10 Coaches</button>
+      <button type="button" data-f="all" aria-pressed="true">All Coaches</button>
       <button type="button" data-f="growing" aria-pressed="false">400 → 5,000+ Still Growing</button>
     </div>
   </div>
   <div class="w"><div class="sc" id="clients"></div></div>
 </section>
 
-<!-- 5. BEFORE / AFTER PROFILE SLIDER -->
-<section class="s dk">
-  <div class="w">
-    <span class="eyebrow">Zero To Hero Transformation</span>
-    <h2>Har Strong Personal Brand Ki Ek Starting Point Hoti Hai.</h2>
-    <div class="ba" style="margin-top:30px">
-      <div>
-        <div class="bas" id="ba">
-          <div class="layer af" id="baAfterLayer">
-            <img id="baAfterImg" src="" alt="Current transformed profile screenshot" hidden>
-            <span class="img-pill" id="baAfterPill" hidden>Current • Still Growing</span>
-            <div class="layer-card" id="baAfterCard">
-              <span class="tag">Current • Still Growing</span>
-              <h3 style="margin:10px 0 6px;color:#fff;">5,000+ Followers</h3>
-              <p class="mut" style="margin:0;font-size:.86rem;">Clear authority bio, viral Reel series aur Month 1 se qualified consultation leads.</p>
-            </div>
-          </div>
-          <div class="layer bf" id="baBeforeLayer">
-            <img id="baBeforeImg" src="" alt="Starting profile screenshot" hidden>
-            <span class="img-pill" id="baBeforePill" hidden>Starting Point</span>
-            <div class="layer-card" id="baBeforeCard">
-              <span class="tag" style="background:rgba(255,103,45,.2);color:#FF9C76;">Starting Point</span>
-              <h3 style="margin:10px 0 6px;color:#fff;">400 Followers</h3>
-              <p class="mut" style="margin:0;font-size:.86rem;">Random posts, zero positioning, inconsistent reach aur mahine mein mushkil se 1–2 inquiries.</p>
-            </div>
-          </div>
-          <div class="ln" id="baL"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Before aur current profile compare karein">
-        </div>
-        <p class="note" style="margin-top:10px">Slider left/right drag karke Starting Point vs Current Transformation dekhein.</p>
-      </div>
-      <ol class="tl">
-        <li>Starting Point (400 Followers / Zero Presence)<small>Profile, niche aur existing bottlenecks ka honest audit</small></li>
-        <li>Authority Positioning<small>Market mein aapko ek go-to specialist ke roop mein set karna</small></li>
-        <li>Viral Content Engine<small>High-retention Hinglish Reels jo non-followers tak pahunchein</small></li>
-        <li>Audience Surge<small>400 se 5,000+ relevant followers aur massive profile visits</small></li>
-        <li>Month-1 Lead Funnel<small>DM + WhatsApp qualification se starting month mein 6–15+ conversions</small></li>
-        <li>Continuous Scale <span class="tag">Still Growing</span><small>Winning content aur ad funnels ko har hafte scale karna</small></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- 6. VIRAL REELS & INSTAGRAM INSIGHTS -->
+<!-- 5. VIRAL REELS (PLAYS DIRECTLY ON WEBSITE + VIEWS DISPLAYED) -->
 <section class="s">
   <div class="w">
     <span class="eyebrow">Instagram Reels Insights</span>
     <h2>Views Jo Sirf Viral Nahi Hote, <em>Paying Clients</em> Bhi Laate Hain.</h2>
-    <p class="mut">Random dancing ya trend Reels nahi—targeted wellness hooks jo non-followers ko seedha aapke DM aur WhatsApp funnel mein laate hain. Tap karke insights dekhein.</p>
+    <p class="mut">Sabhi viral Reels aap yahin website par direct play aur watch kar sakte hain—exact views ke saath.</p>
   </div>
   <div class="w"><div class="sc" id="reels"></div></div>
 </section>
 
-<!-- 7. FIRST 30 DAYS FUNNEL (6 TO 15 LEADS) -->
+<!-- 6. FIRST 30 DAYS FUNNEL -->
 <section class="s dk" id="first30">
   <div class="w">
     <span class="eyebrow">Starting Month Conversion</span>
     <h2>Growth Sirf Followers Tak Limited Nahi Hai.</h2>
     <p class="mut">Asli business growth tab hoti hai jab views se inquiries aur inquiries se paying clients convert hote hain.</p>
-    <p class="big" style="margin-top:26px">First 30 Days: <em id="f30">6 to 15</em> Paying Clients — illustrative flow.</p>
+    <p class="big" style="margin-top:26px">First 30 Days: <em id="f30">6 to 15</em> Paying Clients — typical range.</p>
     <div class="fn" id="fn"></div>
     <p class="note">Har client ka result alag hota hai — Month-1 outcome offer, pricing, niche clarity, audience aur call closing execution par depend karta hai.</p>
     <p style="margin-top:24px"><button class="btn" data-cta="first30">Book a Consultation →</button></p>
   </div>
 </section>
 
-<!-- 8. INTERACTIVE CLIENT GROWTH DASHBOARD -->
-<section class="s">
-  <div class="w">
-    <span class="eyebrow">Growth Tracker</span>
-    <h2>Numbers Jo Growth Ki Real Story Batate Hain.</h2>
-    <p class="mut">Client select karke dekhein ki 400 followers ke aas-paas se start hokar trajectory kaise scale hui.</p>
-    <div class="db">
-      <div class="ct" id="dbC" role="group" aria-label="Client chuniye"></div>
-      <div class="ct" id="dbR" role="group" aria-label="Time range">
-        <button data-r="30">Recent 3 checkpoints</button>
-        <button data-r="90">Recent 5 checkpoints</button>
-        <button data-r="0" aria-pressed="true">Overall Growth</button>
-      </div>
-      <div class="dg">
-        <div>
-          <div class="pc" id="dbP">—</div>
-          <p class="mut" id="dbT" style="margin-top:6px;"></p>
-          <span class="tag light-tag" id="dbL"></span>
-        </div>
-        <svg class="ch" id="dbS" viewBox="0 0 400 170" role="img" aria-label="Follower growth chart"></svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 9. WHATSAPP CLIENT CONVERSATIONS -->
+<!-- 7. WHATSAPP CLIENT CONVERSATIONS -->
 <section class="s dk">
   <div class="w">
     <span class="eyebrow">WhatsApp Client Proof</span>
@@ -497,7 +371,7 @@ footer a:hover{color:var(--or)}
   </div>
 </section>
 
-<!-- 10. PROBLEM SECTION -->
+<!-- 8. PROBLEM SECTION -->
 <section class="s">
   <div class="w">
     <span class="eyebrow">The Reality Check</span>
@@ -508,7 +382,7 @@ footer a:hover{color:var(--or)}
   </div>
 </section>
 
-<!-- 11. SERVICES ECOSYSTEM -->
+<!-- 9. COMPLETE GROWTH ECOSYSTEM -->
 <section class="s">
   <div class="w">
     <span class="eyebrow">Complete Growth Ecosystem</span>
@@ -518,20 +392,7 @@ footer a:hover{color:var(--or)}
   </div>
 </section>
 
-<!-- 12. COACH GROWTH SYSTEM TABS -->
-<section class="s dk" id="system">
-  <div class="w">
-    <span class="eyebrow">The Coach Growth System</span>
-    <h2>Random Marketing Nahi. Ek Structured 6-Stage System.</h2>
-    <div class="sy">
-      <div class="tabs" id="tabs" role="tablist"></div>
-      <div class="sp" role="tabpanel" id="panel" aria-live="polite"></div>
-    </div>
-    <p style="margin-top:28px"><button class="btn" data-cta="system">Book a Consultation →</button></p>
-  </div>
-</section>
-
-<!-- 13. FIRST 30 DAYS ROADMAP -->
+<!-- 10. FIRST 30 DAYS ROADMAP -->
 <section class="s">
   <div class="w">
     <span class="eyebrow">Your First 30 Days</span>
@@ -545,20 +406,12 @@ footer a:hover{color:var(--or)}
   </div>
 </section>
 
-<!-- 14. COMPARISON TABLE -->
-<section class="s dk">
-  <div class="w">
-    <span class="eyebrow">Why Only @marketingguygaurav</span>
-    <h2>Ek Aur Marketing Agency Nahi. Ek Growth Partner.</h2>
-    <div class="tw"><table class="cm"><thead><tr><th>Area</th><th>Normal Agencies</th><th>@marketingguygaurav × BetaPixel.in</th></tr></thead><tbody id="cmp"></tbody></table></div>
-  </div>
-</section>
-
-<!-- 15. MEET GAURAV (9 YEARS JOURNEY) -->
+<!-- 11. MEET GAURAV (9 YEARS JOURNEY) -->
 <section class="s">
   <div class="w mt">
     <div class="ph1 rv">
-      <img data-p loading="lazy" width="1080" height="1080" alt="Gaurav in a navy suit, founder of BetaPixel.in">
+      <img data-p src="download.webp" loading="lazy" width="1080" height="1080" alt="Gaurav in a navy suit, founder of BetaPixel.in">
+      <div class="pf-empty" hidden><code>download.webp</code> load nahi hui</div>
     </div>
     <div class="rv">
       <span class="eyebrow">9 Years In The Market</span>
@@ -566,43 +419,12 @@ footer a:hover{color:var(--or)}
       <p><b>Hi, main Gaurav hoon — Founder of BetaPixel.in (@marketingguygaurav).</b></p>
       <p>Pichle <strong>9 saalon</strong> se performance marketing aur personal brand growth ke field mein kaam kar raha hoon. Health aur Wellness Coaches ke saath kaam karte hue maine dekha ki talented coaches ke paas results aur knowledge dono hote hain, par sahi digital positioning na hone se wo market mein invisible reh jaate hain.</p>
       <p>Mera focus sirf aapke likes ya followers badhana nahi hai. Main aapki expertise ko ek strong personal brand aur Month-1 se lead convert karne wale business system se connect karta hoon.</p>
-      <div class="pills">
-        <span>9+ Years Experience</span>
-        <span>Founder of BetaPixel.in</span>
-        <span>Zero-to-Hero Branding</span>
-        <span>Wellness Coach Specialist</span>
-        <span>Lead Conversion Strategy</span>
-      </div>
-      <button class="btn" data-cta="founder">Book a Consultation →</button>
+      <button class="btn" data-cta="founder" style="margin-top:10px;">Book a Consultation →</button>
     </div>
   </div>
 </section>
 
-<!-- 16. RIGHT FIT -->
-<section class="s dk">
-  <div class="w fit">
-    <div>
-      <h2>Kya Hum Aapke Business Ke Liye Right Fit Hain?</h2>
-      <ul class="y">
-        <li>Aap apni niche mein long-term authority personal brand banana chahte hain.</li>
-        <li>Aap 400 followers par ho ya scratch se—professional growth ke liye ready hain.</li>
-        <li>Aap Month 1 se serious leads aur paying clients convert karna chahte hain.</li>
-        <li>Aapke paas coaching program/offer ready hai ya launch kar rahe hain.</li>
-        <li>Aap consistent execution mein believe karte hain, shortcuts mein nahi.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Shayad right fit nahi, agar…</h3>
-      <ul class="n">
-        <li>Aapko sirf fake followers ya bots chahiye.</li>
-        <li>Aap bina content ya consistency ke overnight magic expect karte hain.</li>
-        <li>Aap bina strategy samjhe sirf saste Canva templates post karwana chahte hain.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 17. CONSULTATION & FAQ -->
+<!-- 12. CONSULTATION -->
 <section class="s">
   <div class="w">
     <span class="eyebrow">Book Your Strategy Call</span>
@@ -616,11 +438,10 @@ footer a:hover{color:var(--or)}
       <span>DM-to-WhatsApp Closing</span>
     </div>
     <button class="btn" data-cta="consultation">Book a Consultation →</button>
-    <div class="faq" style="margin-top:48px" id="faq"></div>
   </div>
 </section>
 
-<!-- 18. FINAL CTA -->
+<!-- 13. FINAL CTA -->
 <section class="s dk" id="consultation">
   <div class="w fin">
     <div>
@@ -629,9 +450,11 @@ footer a:hover{color:var(--or)}
       <p>Agar aap apne health &amp; wellness coaching business ko Zero se Hero scale par le jaana chahte hain, toh random posting band karke ek proven system ke saath start kijiye.</p>
       <p>Apna slot book karein—chaliye dekhte hain agle 30 din mein aapke liye kya results unlock ho sakte hain.</p>
       <button class="btn" data-cta="final">Book a Consultation →</button>
-      <div class="sg">Gaurav (@marketingguygaurav)<small>Founder, BetaPixel.in • 9+ Years Experience</small></div>
     </div>
-    <div class="rd"><img data-p loading="lazy" width="1080" height="1080" alt="Gaurav, Founder of BetaPixel.in"></div>
+    <div class="rd">
+      <img data-p src="download.webp" loading="lazy" width="1080" height="1080" alt="Gaurav, Founder of BetaPixel.in">
+      <div class="pf-empty" hidden><code>download.webp</code> load nahi hui</div>
+    </div>
   </div>
 </section>
 
@@ -641,7 +464,7 @@ footer a:hover{color:var(--or)}
     <a href="https://betapixel.in" rel="noopener" target="_blank">BetaPixel.in ↗</a>
     <a href="https://instagram.com/marketingguygaurav" rel="noopener" target="_blank">Instagram ↗</a>
     <a href="#results">Client Proof</a>
-    <a href="#clientsSec">Top 10 Profiles</a>
+    <a href="#clientsSec">Active Profiles</a>
     <p style="margin:8px 0 0;max-width:80ch">© <span id="yr"></span> BetaPixel.in &amp; MarketingGuyGaurav. Individual results offer, budget, audience aur execution par depend karte hain.</p>
   </div>
 </footer>
@@ -655,32 +478,23 @@ footer a:hover{color:var(--or)}
 
 <script>
 /* ============================================================================
-   CENTRAL CONFIGURATION — YAHAN APNE REAL LINKS, PHOTOS AUR DATA UPDATE KAREIN
+   CENTRAL CONFIGURATION — YAHAN APNE LINKS AUR SCREENSHOTS UPDATE KAREIN
    ============================================================================ */
 const CONFIG = {
   // 1. Apna WordPress / Calendly / Topmate / WhatsApp Consultation link yahan daalein:
   bookingUrl: "",
 
-  // 2. Gaurav ki photo (WordPress Media URL ya local filename):
+  // 2. Gaurav ki photo:
   portraitUrl: "download.webp",
-  
-  // 3. Before / After Slider Screenshots (WordPress Media URLs paste karein):
-  beforeImageUrl: "",
-  afterImageUrl: "",
 
-  // 4. Key Stats Bar
-  stats: [
-    ["Years of Experience", 9, "+"],
-    ["Active Coaches Managed", 10, "+"],
-    ["Month-1 Avg Leads", 12, "+"],
-    ["Organic Reel Views (L)", 42, "L+"],
-    ["Starter Growth (400→)", 5, "K+"],
-    ["Growth Ecosystem", 360, "°"]
-  ],
+  // 2b. Live WordPress auto-avatar endpoint (fallback to public resolver & initials if unavailable):
+  avatarApi: "/wp-json/mgg/v1/ig-dp?handle={handle}",
 
+  // 3. Marquee Niches (Healers & Medicators included):
   marquee: [
     "Health Coaches", "Wellness Coaches", "Fitness Coaches", "Nutritionists",
-    "Dietitians", "PCOS Coaches", "Yoga Coaches", "Fat Loss Specialists"
+    "Dietitians", "PCOS Coaches", "Yoga Coaches", "Fat Loss Specialists",
+    "Healers", "Medicators"
   ],
 
   pains: [
@@ -692,57 +506,182 @@ const CONFIG = {
     "Marketing try karne mein coaching se zyada time waste ho raha hai."
   ],
 
-  // 5. Proof Room Bento Tiles (Add real screenshot URL in `img` field)
-  proof: [
-    { cat: "Instagram Insights", val: "1.4M+", title: "Single Reel Organic Views", sub: "91% Non-Follower Discovery Reach", img: "" },
-    { cat: "Account Scaling", val: "400 → 5.2K", title: "Follower Surge (Still Growing)", sub: "Zero to authority in 45 days", img: "" },
-    { cat: "Starting Month", val: "14 Clients", title: "Month-1 Paying Conversions", sub: "Illustrative case study", img: "" },
-    { cat: "Profile Funnel", val: "38K+", title: "Monthly Profile Visits", sub: "High-intent link & DM clicks", img: "" },
-    { cat: "DM Pipeline", val: "64 DMs", title: "Weekly Consultation Inquiries", sub: "Qualified via automated + manual flow", img: "" },
-    { cat: "Category Leader", val: "10+ Brands", title: "Top Health Coaches Active Now", sub: "End-to-end handled by BetaPixel.in", img: "" }
+  // 4. THE PROOF ROOM: Instagram Reels Insights Screenshots (ig1.webp, ig2.webp...)
+  reelInsights: [
+    { title: "Reel Insights #1", metric: "Instagram Insights", tag: "Tap to Zoom", img: "ig1.webp" },
+    { title: "Reel Insights #2", metric: "Instagram Insights", tag: "Tap to Zoom", img: "ig2.webp" },
+    { title: "Reel Insights #3", metric: "Instagram Insights", tag: "Tap to Zoom", img: "ig3.webp" },
+    { title: "Reel Insights #4", metric: "Instagram Insights", tag: "Tap to Zoom", img: "ig4.webp" },
+    { title: "Reel Insights #5", metric: "Instagram Insights", tag: "Tap to Zoom", img: "ig5.webp" },
+    { title: "Reel Insights #6", metric: "Instagram Insights", tag: "Tap to Zoom", img: "ig6.webp" }
   ],
 
-  // 6. TOP 10 ACTIVE CLIENT PROFILES (Edit names, handles, avatar URLs, beforeImg/afterImg & profile URLs)
+  // 5. ACTIVE PORTFOLIO PROFILES (Avatars auto-imported via @handle)
   clients: [
-    { n: "Demo Coach 01", u: "@sample_profile_01", sp: "Weight Loss & Nutrition", a: 400, b: 5200, leads: "12 Clients/mo", t: "Still Growing", m: "Month 2", sv: "Branding, Viral Reels, Lead Funnel", avatar: "", beforeImg: "", afterImg: "", url: "#", series: [400, 820, 1450, 2300, 3400, 4300, 4850, 5200] },
-    { n: "Demo Coach 02", u: "@sample_profile_02", sp: "PCOS & Hormone Wellness", a: 650, b: 8400, leads: "14 Clients/mo", t: "Still Growing", m: "Month 3", sv: "Authority Reels, WhatsApp Closing", avatar: "", beforeImg: "", afterImg: "", url: "#", series: [650, 1100, 1950, 3100, 4500, 6100, 7300, 8400] },
-    { n: "Demo Coach 03", u: "@sample_profile_03", sp: "Fat Loss & Strength", a: 400, b: 5000, leads: "11 Clients/mo", t: "Still Growing", m: "Month 2", sv: "Personal Branding, Reels, Ads", avatar: "", beforeImg: "", afterImg: "", url: "#", series: [400, 750, 1300, 2100, 3050, 3900, 4500, 5000] },
-    { n: "Demo Coach 04", u: "@sample_profile_04", sp: "Yoga & Gut Wellness", a: 900, b: 11200, leads: "15 Clients/mo", t: "Still Growing", m: "Month 4", sv: "Organic Reels, Bio Funnel", avatar: "", beforeImg: "", afterImg: "", url: "#", series: [900, 1700, 2800, 4400, 6200, 8100, 9800, 11200] },
-    { n: "Demo Coach 05", u: "@sample_profile_05", sp: "Diabetes & Lifestyle", a: 500, b: 6300, leads: "10 Clients/mo", t: "Still Growing", m: "Month 3", sv: "Content Strategy, Lead Gen", avatar: "", beforeImg: "", afterImg: "", url: "#", series: [500, 950, 1600, 2500, 3600, 4700, 5600, 6300] },
-    { n: "Demo Coach 06", u: "@sample_profile_06", sp: "Postpartum Fitness", a: 420, b: 5100, leads: "8 Clients/mo", t: "Still Growing", m: "Month 2", sv: "Storytelling Reels, DM Funnel", avatar: "", beforeImg: "", afterImg: "", url: "#", series: [420, 780, 1350, 2050, 2900, 3700, 4400, 5100] },
-    { n: "Demo Coach 07", u: "@sample_profile_07", sp: "Corporate Wellness", a: 780, b: 9600, leads: "13 Clients/mo", t: "Still Growing", m: "Month 4", sv: "Personal Brand, Paid + Organic", avatar: "", beforeImg: "", afterImg: "", url: "#", series: [780, 1400, 2400, 3700, 5300, 6900, 8400, 9600] },
-    { n: "Demo Coach 08", u: "@sample_profile_08", sp: "Clinical Dietitian", a: 380, b: 4700, leads: "7 Clients/mo", t: "Still Growing", m: "Month 2", sv: "Profile Makeover, Reels", avatar: "", beforeImg: "", afterImg: "", url: "#", series: [380, 700, 1200, 1850, 2650, 3400, 4100, 4700] },
-    { n: "Demo Coach 09", u: "@sample_profile_09", sp: "Holistic Transformation", a: 1100, b: 14500, leads: "15 Clients/mo", t: "Still Growing", m: "Month 5", sv: "Full 360° Growth System", avatar: "", beforeImg: "", afterImg: "", url: "#", series: [1100, 2100, 3600, 5500, 7900, 10200, 12600, 14500] },
-    { n: "Demo Coach 10", u: "@sample_profile_10", sp: "Muscle & Metabolic Health", a: 450, b: 5800, leads: "9 Clients/mo", t: "Still Growing", m: "Month 3", sv: "Reels Growth, Lead Closing", avatar: "", beforeImg: "", afterImg: "", url: "#", series: [450, 880, 1500, 2350, 3400, 4300, 5100, 5800] }
+    {
+      n: "Charanjit",
+      u: "@charanjit.fit.coach",
+      sp: "Fitness & Coaching",
+      a: 5000,
+      b: 286000,
+      t: "Still Growing",
+      sv: "Personal Branding, Viral Reels, Lead Growth",
+      avatar: "",
+      url: "https://www.instagram.com/charanjit.fit.coach?fqnt=M3dwc2Z6d2NkbXA2",
+      series: [5000, 18000, 42000, 88000, 145000, 210000, 252000, 286000]
+    },
+    {
+      n: "Khushbu Dhruv",
+      u: "@coach_khushbudhruv",
+      sp: "Health & Wellness Coach",
+      a: 4000,
+      b: 9000,
+      t: "Still Growing",
+      sv: "Personal Branding, Reels, Lead Generation",
+      avatar: "",
+      url: "https://www.instagram.com/coach_khushbudhruv?cnvx=MTZsb3VkdW10dDFpMA==",
+      series: [4000, 4600, 5300, 6100, 6900, 7700, 8400, 9000]
+    },
+    {
+      n: "Jyoti & Hitesh",
+      u: "@wetransformlives",
+      sp: "Health & Transformation",
+      a: 200,
+      b: 5800,
+      t: "Still Growing",
+      sv: "Personal Branding, Viral Reels, Leads",
+      avatar: "",
+      url: "https://www.instagram.com/wetransformlives?evlk=cGFxeTM3NDluM3Fr",
+      series: [200, 550, 1100, 1900, 2900, 3900, 4900, 5800]
+    },
+    {
+      n: "Aarush",
+      u: "@stayfitwithaarush",
+      sp: "Fitness Coach",
+      a: 400,
+      b: 3600,
+      t: "Still Growing",
+      sv: "Reels Strategy, Profile Growth, Leads",
+      avatar: "",
+      url: "https://www.instagram.com/stayfitwithaarush?avpt=MWx3cmlnYW9wODV2cA==",
+      series: [400, 750, 1200, 1700, 2200, 2750, 3200, 3600]
+    },
+    {
+      n: "Rishab",
+      u: "@rishabhhealthcoach",
+      sp: "Health Coach",
+      a: 900,
+      b: 3000,
+      t: "Still Growing",
+      sv: "Content Strategy, Social Growth, Leads",
+      avatar: "",
+      url: "https://www.instagram.com/rishabhhealthcoach?dmpr=MWJ1MDZnemh5YTlwcA==",
+      series: [900, 1150, 1450, 1750, 2100, 2450, 2750, 3000]
+    },
+    {
+      n: "Pragnesh",
+      u: "@coachpragnesh",
+      sp: "Wellness & Fitness Coach",
+      a: 400,
+      b: 2000,
+      t: "Still Growing",
+      sv: "Personal Branding, Reels & Funnel",
+      avatar: "",
+      url: "https://www.instagram.com/coachpragnesh?evlk=YmFqcmhscnR6ZG45",
+      series: [400, 600, 820, 1080, 1320, 1580, 1800, 2000]
+    },
+    {
+      n: "Nishika",
+      u: "@nishikawellness",
+      sp: "Wellness Coach",
+      a: 200,
+      b: 1000,
+      t: "Still Growing",
+      sv: "Branding, Reels & Lead Pipeline",
+      avatar: "",
+      url: "https://www.instagram.com/nishikawellness?avpt=djRvMHZ0d3Zsc250",
+      series: [200, 300, 410, 520, 640, 760, 890, 1000]
+    },
+    {
+      n: "Aditi",
+      u: "@yourcoachaditi",
+      sp: "Health & Wellness Coach",
+      a: 10,
+      b: 350,
+      t: "Still Growing",
+      sv: "Zero-to-Hero Profile Launch",
+      avatar: "",
+      url: "https://www.instagram.com/yourcoachaditi?knvt=MXNjaWQybDU5eW52Ng==",
+      series: [10, 35, 70, 120, 175, 235, 295, 350]
+    },
+    {
+      n: "Laveena",
+      u: "@laveena_ki_duniyaa",
+      sp: "Wellness & Lifestyle",
+      a: null,
+      b: null,
+      t: "Active Client",
+      sv: "Personal Branding & Social Growth",
+      avatar: "",
+      url: "https://www.instagram.com/laveena_ki_duniyaa?bqrl=eHlmdWhybGE5dDYz",
+      series: []
+    },
+    {
+      n: "Fit With Madhurima",
+      u: "@fitwithmadhurimanmit",
+      sp: "Fitness & Transformation",
+      a: null,
+      b: null,
+      t: "Active Client",
+      sv: "Reels Strategy & Lead Generation",
+      avatar: "",
+      url: "https://www.instagram.com/fitwithmadhurimanmit?cnvx=MXFqdDUzcjVvcWhqbg==",
+      series: []
+    },
+    {
+      n: "5AM Success Miracle",
+      u: "@5amsuccess_miracle",
+      sp: "Wellness & Mindset",
+      a: null,
+      b: null,
+      t: "Active Client",
+      sv: "Personal Branding & Content Growth",
+      avatar: "",
+      url: "https://www.instagram.com/5amsuccess_miracle?dmpr=NmRhOGl4dmZld3pi",
+      series: []
+    }
   ],
 
-  // 7. Viral Instagram Reels Showcase (Add Reel cover/Insight screenshot URLs in `img` & Instagram URLs in `url`)
+  // 6. Viral Reels Showcase — Embedded directly inside the website
+  // NOTE: Har reel ka exact views count `views` mein update karein (optional `video: "reel1.mp4"` agar local MP4 lagana ho)
   reels: [
-    { views: "1.4M+", badge: "Top Viral", topic: "Example educational reel hook", handle: "@sample_profile_01", likes: "42K", shares: "28K", leads: "14 Clients", hue: 215, img: "", url: "#" },
-    { views: "820K", badge: "High Reach", topic: "Example educational reel hook", handle: "@sample_profile_02", likes: "29K", shares: "19K", leads: "11 Clients", hue: 18, img: "", url: "#" },
-    { views: "540K", badge: "High Intent", topic: "Example educational reel hook", handle: "@sample_profile_07", likes: "18K", shares: "14K", leads: "15 Clients", hue: 224, img: "", url: "#" },
-    { views: "410K", badge: "Month-1 Hit", topic: "Example educational reel hook", handle: "@sample_profile_03", likes: "15K", shares: "9.8K", leads: "9 Clients", hue: 26, img: "", url: "#" },
-    { views: "290K", badge: "Most Saved", topic: "Example educational reel hook", handle: "@sample_profile_05", likes: "12K", shares: "11K", leads: "10 Clients", hue: 205, img: "", url: "#" },
-    { views: "215K", badge: "Organic Leads", topic: "Example educational reel hook", handle: "@sample_profile_06", likes: "9.4K", shares: "6.2K", leads: "8 Clients", hue: 165, img: "", url: "#" }
+    { views: "1.6M+ Views", badge: "High Intent", sub: "Profile Visits & DMs", url: "https://www.instagram.com/reel/DOv2RiHFQ7f/?fqnt=MXZ0MXd6cXd5NjF1MA==", video: "" },
+    { views: "1.9M+ Views", badge: "Organic Reach", sub: "Audience Trust Builder", url: "https://www.instagram.com/reel/DgkCC4SCkwO/?hvrq=MXh6bDN3cHEyb215Yw==", video: "" },
+    { views: "136k+ Views", badge: "Top Viral", sub: "Organic Reel Reach", url: "https://www.instagram.com/reel/DYj3_vXj1_O/?lqvp=MW1jYnFoNDFta205dQ==", video: "" },
+    { views: "232K+ Views", badge: "High Reach", sub: "Non-Follower Discovery", url: "https://www.instagram.com/reel/DXmN53gDaay/?bqrl=MTBzcHZ6Nm5jdWNkbw==", video: "" },
+    { views: "293K+ Views", badge: "Viral Growth", sub: "Health & Wellness Hook", url: "https://www.instagram.com/reel/DctF1cTGXgc/?cnvx=ZmZ6ZDY5bDNzN3Zq", video: "" },
+    { views: "411K+ Views", badge: "Most Shared", sub: "High Save Ratio", url: "https://www.instagram.com/reel/DfPT5ysD7BP/?fqnt=bHo2czV1ZXVsazgx", video: "" },
+    { views: "143K+ Views", badge: "Client Funnel", sub: "Consultation Inquiries", url: "https://www.instagram.com/reel/Deg9qG2kQjs/?evlk=ODg4eDZ1anBzNXQ3", video: "" }
   ],
 
-  // 8. First 30 Days Funnel
+  // 7. First 30 Days Funnel
   funnel: [
-    ["01 · Reel Visibility & Views", 100, "180K–1.4M+ Reach"],
-    ["02 · Profile Visits & Bio Clicks", 76, "8,400+ Visits"],
-    ["03 · Qualified DM / WhatsApp Leads", 56, "45–70 Enquiries"],
-    ["04 · Booked Consultation Calls", 38, "18–26 Calls"],
+    ["01 · Reel Visibility & Views", 100, "High-Intent Discovery"],
+    ["02 · Profile Visits & Bio Clicks", 76, "Authority Profile Traffic"],
+    ["03 · Qualified DM / WhatsApp Leads", 56, "Targeted Inquiries"],
+    ["04 · Booked Consultation Calls", 38, "1-on-1 Discovery Calls"],
     ["05 · Converted Paying Clients", 26, "6 to 15+ Clients"]
   ],
 
-  // 9. WhatsApp Conversations (Paste real WhatsApp screenshot URLs in `img`)
+  // 8. WhatsApp Conversations (wp1.webp, wp2.webp, wp3.webp...)
   waProof: Array.from({ length: 6 }, (_, i) => ({
-    name: "Client feedback 0" + (i + 1),
-    badge: "Screenshot slot",
-    img: "",
-    in1: "Approved client WhatsApp screenshot will display here once URL is added in CONFIG.waProof[" + i + "].img."
+    name: "Client Feedback 0" + (i + 1),
+    badge: "WhatsApp Proof",
+    img: "wp" + (i + 1) + ".webp",
+    in1: "Upload wp" + (i + 1) + ".webp in the same folder (or set full URL in CONFIG.waProof)."
   })),
 
+  // 9. Complete Growth Ecosystem
   svc: [
     ["01 · Personal Branding", "Aapki expertise ko ek clear, recognizable aur high-trust authority brand mein position karna.", "Profile positioning, brand messaging, bio funnel, visual identity aur authority building."],
     ["02 · Social Media Management", "Consistent aur strategically planned presence jo aapki ideal wellness audience se connect kare.", "Content calendar, Reels direction, profile optimization aur weekly performance tracking."],
@@ -750,45 +689,23 @@ const CONFIG = {
     ["04 · Qualified Lead Generation", "Random enquiries ke bajaye aapke offer ke liye genuinely interested health seekers tak pahunchna.", "Organic Reel funnels, Meta lead campaigns, high-converting landing pages aur targeting."],
     ["05 · Lead Management & Conversion", "Lead aane ke baad use properly qualify karke WhatsApp aur consultation calls par close karna.", "DM scripts, WhatsApp follow-ups, call booking workflow aur conversion rate improvement."],
     ["06 · Growth Analytics & Scaling", "Har mahine kya work kar raha hai aur agle 30 din mein kaise scale karna hai—sab data ke saath clear.", "Weekly metrics review, winning creative scaling aur continuous optimization."]
-  ],
-
-  stages: [
-    ["Understand", "Coach ki expertise, target audience, existing profile, offer pricing aur bottlenecks ko deeply samajhna."],
-    ["Position", "Market mein aapko ek distinct specialist ke roop mein set karna taaki aap saste competitors se alag dikhein."],
-    ["Build Authority", "Trust-building Hinglish Reels aur transformation proof system jo 400 followers par bhi credibility banaye."],
-    ["Generate Demand", "Organic viral hooks aur targeted campaigns se har week consistent, relevant inquiries laana."],
-    ["Convert (6–15+ / Mo)", "DM se WhatsApp aur consultation call tak leak-proof follow-up process setup karna."],
-    ["Optimize & Scale", "Har hafte views, non-follower reach aur closing rate track karke growth ko compound karna."]
-  ],
-
-  cmp: [
-    ["Content Style", "Generic Canva diet tips & copy-paste quotes", "Niche-specific Hinglish hooks & authority storytelling"],
-    ["Core Focus", "Sirf posting activity aur vanity likes", "Month 1 se qualified client conversions"],
-    ["Starting Accounts", "Chhote accounts (400 followers) par slow excuses", "400 se 5,000+ rapid growth with active lead flow"],
-    ["Lead Quality", "Random cheap inquiries jo price sunke bhag jaayein", "Pre-educated wellness buyers ready for consultation"],
-    ["Approach", "Disconnected freelancers / short-term posts", "9-year tested 360° system by @marketingguygaurav"]
-  ],
-
-  faq: [
-    ["Mera Instagram account abhi bahut chhota hai (sirf 400 followers). Kya help mil sakti hai?", "Bilkul. Small accounts ke liye bhi positioning aur content strategy plan kar sakte hain."],
-    ["Kya aap sirf social media manage karte hain ya lead conversion bhi?", "Dono. Humara complete ecosystem personal branding, viral Reels, lead generation aur WhatsApp/call conversion process sab cover karta hai."],
-    ["Starting month mein kitne clients ya leads expect kar sakte hain?", "Sahi positioning aur consistent execution ke saath results vary; consultation mein realistic targets discuss karenge (final result aapke offer, pricing aur call closing par depend karta hai)."],
-    ["Kya mujhe khud Reels shoot karni hongi?", "Haan, personal branding mein aapka face aur voice sabse bada trust factor hai—lekin scripts, hooks, camera direction aur editing hum simplify kar dete hain."],
-    ["Kya advertising budget service charges se alag hota hai?", "Haan, agar hum paid lead generation campaigns run karte hain toh Meta ad spend directly aapke ad account se hota hai. Organic-first aur hybrid options consultation call par aapke budget ke hisaab se decide hote hain."],
-    ["Consultation call book karne ke baad kya hoga?", "1-on-1 call par hum aapke current profile ka audit karenge, growth leaks identify karenge aur Month-1 roadmap discuss karenge."]
   ]
 };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const fmt = n => n >= 1e5 ? (n / 1e5).toFixed(1) + "L" : n >= 1e3 ? n.toLocaleString("en-IN") : n;
+const fmt = n => n >= 10000 ? (n % 1000 === 0 ? (n / 1000) + "K" : (n / 1000).toFixed(1) + "K") : n.toLocaleString("en-IN");
 const safeUrl = u => {
   if (!u || u === "#") return "";
   if (u.startsWith("data:image/")) return u;
   try {
     const x = new URL(u, document.baseURI);
-    return ["https:", "http:"].includes(x.protocol) ? x.href : "";
+    return ["https:", "http:", "file:"].includes(x.protocol) ? x.href : "";
   } catch { return ""; }
+};
+const getReelEmbedUrl = rawUrl => {
+  const m = String(rawUrl || "").match(/instagram\.com\/(?:reel|p|tv)\/([^/?#]+)/i);
+  return m ? `https://www.instagram.com/reel/${m[1]}/embed/` : "";
 };
 $("#yr").textContent = new Date().getFullYear();
 
@@ -806,27 +723,8 @@ $$("[data-p]").forEach(img => {
     img.hidden = true;
     const fb = img.parentElement.querySelector(".pf-empty");
     if (fb) fb.hidden = false;
-    else {
-      const box = document.createElement("div");
-      box.className = "pf-empty";
-      box.textContent = "Gaurav Portrait (Set CONFIG.portraitUrl)";
-      img.parentElement.append(box);
-    }
   }
 });
-
-/* Before / After Slider Image Support */
-const bUrl = safeUrl(CONFIG.beforeImageUrl), aUrl = safeUrl(CONFIG.afterImageUrl);
-if (bUrl) {
-  const bi = $("#baBeforeImg"); bi.src = bUrl; bi.hidden = false;
-  $("#baBeforeCard").hidden = true; $("#baBeforePill").hidden = false;
-  bi.onerror = () => { bi.hidden = true; $("#baBeforeCard").hidden = false; $("#baBeforePill").hidden = true; };
-}
-if (aUrl) {
-  const ai = $("#baAfterImg"); ai.src = aUrl; ai.hidden = false;
-  $("#baAfterCard").hidden = true; $("#baAfterPill").hidden = false;
-  ai.onerror = () => { ai.hidden = true; $("#baAfterCard").hidden = false; $("#baAfterPill").hidden = true; };
-}
 
 /* Lightbox Modal */
 const md = $("#md"), mc = $("#mc");
@@ -840,6 +738,7 @@ function openM(h) {
 }
 function closeM() {
   md.classList.remove("o");
+  mc.innerHTML = "";
   document.body.style.overflow = "";
   lastFocus?.focus();
 }
@@ -863,72 +762,138 @@ document.addEventListener("click", e => {
   if (c) book(c.dataset.cta);
 });
 
-/* Marquee, Stats, Pains */
+/* Marquee & Pains */
 $("#mq").innerHTML = [...CONFIG.marquee, ...CONFIG.marquee].map(t => `<span>${t}</span>`).join("");
-$("#stats").innerHTML = CONFIG.stats.map(s => `<div><b data-n="${s[1]}" data-s="${s[2]}">0</b><span>${s[0]}</span></div>`).join("");
 $("#pains").innerHTML = CONFIG.pains.map(p => `<li>${p}</li>`).join("");
 
-/* Proof Room Bento Grid (Symmetric 3+3, 2+2+2, 6 Layout) */
-const VZ = [
-  `<svg viewBox="0 0 200 70" class="vz" aria-hidden="true"><path d="M0 60 C30 55 40 30 70 35 S120 40 140 18 S180 8 200 2 V70 H0Z" fill="var(--gr)" opacity=".2"/><path d="M0 60 C30 55 40 30 70 35 S120 40 140 18 S180 8 200 2" fill="none" stroke="var(--gr)" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>`,
-  `<svg viewBox="0 0 80 80" class="vz r" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="40" cy="40" r="32" fill="none" stroke="var(--or)" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray=".78 1" transform="rotate(-90 40 40)"/></svg>`,
-  `<svg viewBox="0 0 120 70" class="vz" aria-hidden="true">` + [22, 34, 28, 46, 40, 60, 68].map((h, i) => `<rect x="${i * 17}" y="${70 - h}" width="11" height="${h}" rx="3" fill="var(--gr)" opacity="${.35 + i * .1}"/>`).join("") + `</svg>`,
-  `<svg viewBox="0 0 140 56" class="vz" aria-hidden="true">` + Array.from({ length: 28 }, (_, i) => `<circle cx="${(i % 14) * 10 + 5}" cy="${Math.floor(i / 14) * 20 + 14}" r="4" fill="${[2, 5, 6, 9, 13, 15, 18, 19, 22, 26].includes(i) ? "var(--or)" : "var(--line)"}"/>`).join("") + `</svg>`
-];
-const PC = ["w3", "w3", "w2", "w2", "w2", "w6"];
-$("#proof").innerHTML = CONFIG.proof.map((p, i) => {
-  const imgSrc = safeUrl(p.img);
+/* THE PROOF ROOM: Multiple Instagram Reels Insights Images (ig1.webp, ig2.webp...) */
+$("#proof").innerHTML = CONFIG.reelInsights.map((ins, i) => {
+  const imgSrc = safeUrl(ins.img);
   return `
-  <button class="bt rv ${PC[i] || ''}" data-i="${i}">
-    <div class="bh"><span class="tag">${p.cat}</span><span class="mut" style="font-size:.75rem">Tap to zoom ↗</span></div>
-    ${imgSrc ? `<div class="proof-img-wrap"><img src="${imgSrc}" alt="${p.title}" loading="lazy"></div>` : VZ[i % 4]}
-    <div><b>${p.val}</b><strong>${p.title}</strong><small>${p.sub}</small></div>
-  </button>`;
+    <button class="ins-card rv" data-i="${i}">
+      <div class="ins-frame">
+        ${imgSrc ? `<img src="${imgSrc}" alt="${ins.title}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}
+        <div class="ins-placeholder"${imgSrc ? " hidden" : ""}>
+          <strong>${ins.title}</strong>
+          <span>Upload <code>${ins.img || ("ig" + (i + 1) + ".webp")}</code> in the same folder</span>
+        </div>
+      </div>
+      <div class="ins-foot">
+        <div>
+          <strong>${ins.metric}</strong><br>
+          <span>${ins.tag}</span>
+        </div>
+        <span class="tag">Zoom ↗</span>
+      </div>
+    </button>`;
 }).join("");
-$$("#proof .bt").forEach(b => b.onclick = () => {
-  const p = CONFIG.proof[b.dataset.i];
-  const imgSrc = safeUrl(p.img);
-  openM(`<h3>${p.title} (${p.val})</h3><p class="mut">${p.cat} · ${p.sub}</p>${imgSrc ? `<img class="modal-img" src="${imgSrc}" alt="${p.title}">` : `<p>Real Instagram Insights ya campaign dashboard screenshot URL <code>CONFIG.proof[${b.dataset.i}].img</code> mein paste karein.</p>`}`);
+$$("#proof .ins-card").forEach(b => b.onclick = () => {
+  const ins = CONFIG.reelInsights[b.dataset.i];
+  const imgSrc = safeUrl(ins.img);
+  const liveImg = b.querySelector("img");
+  const loaded = imgSrc && liveImg && !liveImg.hidden;
+  openM(`<h3>${ins.title}</h3><p class="mut">${ins.metric} · ${ins.tag}</p>${loaded ? `<img class="modal-img" src="${imgSrc}" alt="${ins.title}">` : `<p>Upload <code>${ins.img}</code> to view this Instagram Insights screenshot here.</p>`}`);
 });
 
-/* Top 10 Client Profiles */
+/* Mini SVG Sparkline Helper for Active Portfolio Cards */
+function buildSparkline(series, uid) {
+  if (!Array.isArray(series) || series.length < 2) return "";
+  const w = 180, h = 40, pad = 4;
+  const min = Math.min(...series), max = Math.max(...series);
+  const pts = series.map((v, i) => {
+    const x = pad + (i / (series.length - 1)) * (w - pad * 2);
+    const y = h - pad - ((v - min) / (max - min || 1)) * (h - pad * 2);
+    return [x.toFixed(1), y.toFixed(1)];
+  });
+  const line = pts.map(p => p.join(",")).join(" ");
+  const area = `${pts[0][0]},${h} ${line} ${pts[pts.length - 1][0]},${h}`;
+  const last = pts[pts.length - 1];
+  return `
+    <svg viewBox="0 0 ${w} ${h}" aria-hidden="true">
+      <defs>
+        <linearGradient id="mg-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0E8A5F" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#0E8A5F" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <polygon points="${area}" fill="url(#mg-${uid})"/>
+      <polyline points="${line}" fill="none" stroke="#0E8A5F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${last[0]}" cy="${last[1]}" r="3.4" fill="#0E8A5F"/>
+    </svg>`;
+}
+
+/* Auto-resolve Instagram Profile Pictures from @handle */
+function getAutoAvatar(c) {
+  const explicit = safeUrl(c.avatar);
+  if (explicit) return { primary: explicit, secondary: "" };
+  const handle = String(c.u || "").replace(/^@/, "").trim();
+  if (!handle) return { primary: "", secondary: "" };
+  const isLocal = ["127.0.0.1", "localhost", ""].includes(location.hostname) || location.protocol === "file:";
+  const publicResolver = `https://unavatar.io/instagram/${encodeURIComponent(handle)}?fallback=false`;
+  const wpEndpoint = CONFIG.avatarApi ? safeUrl(CONFIG.avatarApi.replace("{handle}", encodeURIComponent(handle))) : "";
+  if (!isLocal && wpEndpoint) return { primary: wpEndpoint, secondary: publicResolver };
+  return { primary: publicResolver, secondary: "" };
+}
+
+/* Active Portfolio Cards (with Auto-Imported Instagram Avatars, Mini Graph & Live Links) */
 function renderClients(filterType = "all") {
-  const list = CONFIG.clients.filter(c => filterType === "all" || c.a <= 500);
+  const list = CONFIG.clients.filter(c => filterType === "all" || (c.a != null && c.a <= 900));
   $("#clients").innerHTML = list.map(c => {
     const initials = c.n.replace(/[^A-Za-z0-9 ]/g, "").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
     const realIdx = CONFIG.clients.indexOf(c);
-    const avSrc = safeUrl(c.avatar);
+    const av = getAutoAvatar(c);
+    const hasStats = Number.isFinite(c.a) && Number.isFinite(c.b) && c.a > 0;
+    const pct = hasStats ? Math.round((c.b / c.a - 1) * 100) : null;
     return `
       <button class="cc rv in" data-i="${realIdx}">
         <div>
           <div class="av-row">
-            <div class="av">${avSrc ? `<img src="${avSrc}" alt="${c.n}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${initials}'))">` : initials}</div>
+            <div class="av">${av.primary ? `<img src="${av.primary}" data-fallback="${av.secondary}" data-initials="${initials}" alt="${c.n}" loading="lazy" referrerpolicy="no-referrer">` : initials}</div>
             <div><h3 style="margin:0 0 2px">${c.n}</h3><span class="mut" style="font-size:.82rem">${c.sp} · ${c.u}</span></div>
           </div>
-          <small class="mut">Started: ${fmt(c.a)} followers</small>
-          <div class="bar o"><i style="width:${Math.max(8, (c.a / c.b) * 100)}%"></i></div>
-          <small>Now: <b>${fmt(c.b)}+</b> followers</small>
-          <div class="bar"><i style="width:100%"></i></div>
+          ${hasStats ? `
+            <small class="mut">Started: ${fmt(c.a)} followers</small>
+            <div class="bar o"><i style="width:${Math.max(8, (c.a / c.b) * 100)}%"></i></div>
+            <small>Now: <b>${fmt(c.b)}+</b> followers</small>
+            <div class="bar"><i style="width:100%"></i></div>
+            <div class="mini-graph">
+              <div class="mini-graph-head"><span>Follower Increment</span><b>+${pct.toLocaleString("en-IN")}% ↑</b></div>
+              ${buildSparkline(c.series, realIdx)}
+            </div>` : `
+            <div class="mini-graph" style="margin-top:14px;padding:14px 12px">
+              <div class="mini-graph-head" style="margin-bottom:6px"><span>Profile Status</span><b>Growing ↑</b></div>
+              <p class="mut" style="font-size:.82rem;margin:0">${c.sv}</p>
+            </div>`}
         </div>
         <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="tag light-tag">+${Math.round((c.b / c.a - 1) * 100)}% · ${c.t}</span>
-          <strong style="font-size:.82rem;color:var(--or)">${c.leads}</strong>
+          <span class="tag light-tag">${c.t}</span>
+          <strong style="font-size:.82rem;color:var(--or)">View Profile ↗</strong>
         </div>
       </button>`;
   }).join("");
 
+  $$("#clients .av img").forEach(img => {
+    img.addEventListener("error", function () {
+      const next = this.dataset.fallback;
+      if (next) {
+        this.dataset.fallback = "";
+        this.src = next;
+      } else {
+        this.replaceWith(document.createTextNode(this.dataset.initials || "C"));
+      }
+    });
+  });
+
   $$("#clients .cc").forEach(b => b.onclick = () => {
     const c = CONFIG.clients[b.dataset.i];
     const hasLink = safeUrl(c.url);
-    const bImg = safeUrl(c.beforeImg), aImg = safeUrl(c.afterImg);
-    const imgsHtml = (bImg || aImg) ? `<div style="display:grid;grid-template-columns:${bImg && aImg ? "1fr 1fr" : "1fr"};gap:10px;margin:12px 0">${bImg ? `<div><small class="mut">Before</small><img class="modal-img" src="${bImg}" alt="${c.n} before"></div>` : ""}${aImg ? `<div><small class="mut">Current</small><img class="modal-img" src="${aImg}" alt="${c.n} after"></div>` : ""}</div>` : "";
+    const hasStats = Number.isFinite(c.a) && Number.isFinite(c.b);
     openM(`
       <h3>${c.n}</h3>
-      <p class="mut">${c.sp} · ${c.u} · ${c.m}</p>
-      <p><b>${fmt(c.a)} → ${fmt(c.b)}+</b> followers &nbsp;|&nbsp; <span class="tag light-tag">${c.leads}</span></p>
-      <p><strong>Services:</strong> ${c.sv}</p>
-      ${imgsHtml}
-      ${hasLink ? `<a class="btn" href="${hasLink}" target="_blank" rel="noopener noreferrer">View Instagram Profile ↗</a>` : `<p class="mut" style="font-size:.85rem">Tip: <code>CONFIG.clients[${b.dataset.i}].url</code> mein Instagram link aur <code>avatar/beforeImg/afterImg</code> mein image URLs add karein.</p>`}
+      <p class="mut">${c.sp} · ${c.u}</p>
+      ${hasStats ? `<p><b>${fmt(c.a)} → ${fmt(c.b)}+</b> followers &nbsp;|&nbsp; <span class="tag light-tag">${c.t}</span></p>` : `<p><span class="tag light-tag">${c.t}</span></p>`}
+      <p><strong>Focus:</strong> ${c.sv}</p>
+      ${hasLink ? `<a class="btn" href="${hasLink}" target="_blank" rel="noopener noreferrer">View Instagram Profile ↗</a>` : ""}
     `);
   });
 }
@@ -940,71 +905,63 @@ $$("#cFilters button").forEach(btn => {
   };
 });
 
-/* Viral Reels Cards */
-const rc = (r, i, big) => {
-  const imgSrc = safeUrl(r.img);
+/* On-Site Embedded Viral Reels Cards (Plays directly on website + shows Views) */
+$("#reels").innerHTML = CONFIG.reels.map((r, i) => {
+  const vidSrc = safeUrl(r.video);
+  const embedSrc = getReelEmbedUrl(r.url);
+  const mediaHtml = vidSrc
+    ? `<video src="${vidSrc}" controls playsinline preload="metadata"></video>`
+    : (embedSrc
+        ? `<iframe src="${embedSrc}" title="Viral Reel ${i + 1} (${r.views})" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>`
+        : "");
   return `
-  <${big ? "div" : "button"} class="rl ${big ? "big" : "rv"}" style="--h:${r.hue}" data-i="${i}">
-    ${imgSrc ? `<img class="rl-bg" src="${imgSrc}" alt="${r.topic}" loading="lazy">` : ""}
-    <i class="seg"><u></u><u></u><u></u></i>
-    <span class="lb">${r.badge}</span>
-    <span class="rail"><b>♥ ${r.likes}</b><b>↗ ${r.shares}</b></span>
-    <span class="pl2">▶</span>
-    <span class="cap">
-      <b>${r.views}</b>
-      <small>views · ${r.leads} closed</small>
-      <i>${r.handle}</i>
-      <span>${r.topic}</span>
-    </span>
-  </${big ? "div" : "button"}>`;
-};
-$("#reels").innerHTML = CONFIG.reels.map((r, i) => rc(r, i, false)).join("");
-$$("#reels .rl").forEach(b => b.onclick = () => {
-  const i = b.dataset.i, r = CONFIG.reels[i];
-  const hasUrl = safeUrl(r.url), imgSrc = safeUrl(r.img);
-  openM(
-    (imgSrc ? `<h3>${r.handle} • ${r.views} Views</h3><p class="mut">${r.topic} · ${r.leads} closed</p><img class="modal-img" src="${imgSrc}" alt="${r.topic}">` : rc(r, i, true)) +
-    `<div style="text-align:center;margin-top:16px">${hasUrl ? `<a class="btn" href="${hasUrl}" target="_blank" rel="noopener noreferrer">Watch Reel on Instagram ↗</a>` : `<p class="mut" style="font-size:.85rem">Reel URL <code>CONFIG.reels[${i}].url</code> mein aur Insight screenshot <code>img</code> mein add karein.</p>`}</div>`
-  );
+    <div class="rl rv" data-i="${i}">
+      <div class="rl-top">
+        <span class="rl-badge">${r.badge}</span>
+        <span class="rl-views-pill">▶ ${r.views}</span>
+      </div>
+      <div class="rl-media">${mediaHtml}</div>
+      <div class="rl-foot">
+        <div class="rl-foot-meta">
+          <b>${r.views}</b>
+          <span>${r.sub}</span>
+        </div>
+        <button type="button" class="rl-expand" data-reel-idx="${i}">Expand ⤢</button>
+      </div>
+    </div>`;
+}).join("");
+
+$$("#reels .rl-expand").forEach(btn => btn.onclick = () => {
+  const i = +btn.dataset.reelIdx;
+  const r = CONFIG.reels[i];
+  const vidSrc = safeUrl(r.video);
+  const embedSrc = getReelEmbedUrl(r.url);
+  const playerHtml = vidSrc
+    ? `<video src="${vidSrc}" controls autoplay playsinline></video>`
+    : `<iframe src="${embedSrc}" title="Viral Reel ${i + 1} (${r.views})" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>`;
+  openM(`
+    <h3>${r.views} · ${r.badge}</h3>
+    <p class="mut">${r.sub}</p>
+    <div class="rl-modal-frame">${playerHtml}</div>
+  `);
 });
 
 /* Funnel */
 $("#fn").innerHTML = CONFIG.funnel.map(f => `<div data-w="${f[1]}"><span>${f[0]}</span><span>${f[2]}</span></div>`).join("");
 
-/* Interactive Growth Dashboard */
-let dc = 0, dr = 0;
-const dC = $("#dbC");
-dC.innerHTML = CONFIG.clients.slice(0, 6).map((c, i) => `<button data-c="${i}" aria-pressed="${i == 0}">${c.n.replace("Demo ", "")}</button>`).join("");
-function draw() {
-  const c = CONFIG.clients[dc];
-  let s = c.series;
-  if (dr == 30) s = s.slice(-3);
-  else if (dr == 90) s = s.slice(-5);
-  const mx = Math.max(...s), mn = Math.min(...s);
-  const pts = s.map((v, i) => [20 + i * (360 / (s.length - 1)), 150 - (v - mn) / (mx - mn || 1) * 120]);
-  const d = pts.map(p => p.join(",")).join(" ");
-  $("#dbS").innerHTML = `<polygon points="20,150 ${d} 380,150" fill="var(--gr)" opacity=".14"/><polyline points="${d}" fill="none" stroke="var(--gr)" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="900" stroke-dashoffset="900"><animate attributeName="stroke-dashoffset" to="0" dur="1s" fill="freeze"/></polyline>` + pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--gr)"/>`).join("") + `<text x="20" y="168" font-size="11" fill="var(--mut)">${fmt(s[0])}</text><text x="380" y="168" font-size="11" text-anchor="end" fill="var(--mut)">${fmt(s[s.length - 1])}</text>`;
-  $("#dbP").textContent = "+" + Math.round((s[s.length - 1] / s[0] - 1) * 100) + "%";
-  $("#dbT").textContent = `${fmt(s[0])} se ${fmt(s[s.length - 1])}+ followers (${c.u})`;
-  $("#dbL").textContent = `${c.leads} • ${c.t}`;
-}
-dC.onclick = e => { const b = e.target.closest("button"); if (!b) return; dc = +b.dataset.c; $$("button", dC).forEach(x => x.setAttribute("aria-pressed", x == b)); draw(); };
-$("#dbR").onclick = e => { const b = e.target.closest("button"); if (!b) return; dr = +b.dataset.r; $$("#dbR button").forEach(x => x.setAttribute("aria-pressed", x == b)); draw(); };
-draw();
-
-/* WhatsApp Proof Cards */
+/* WhatsApp Proof Cards (wp1.webp, wp2.webp...) */
 $("#wa").innerHTML = CONFIG.waProof.map((w, i) => {
   const imgSrc = safeUrl(w.img);
   return `
   <button class="wa-card rv" data-i="${i}">
     <div class="wa-shot">
-      ${imgSrc ? `<img src="${imgSrc}" alt="WhatsApp conversation with ${w.name}" loading="lazy">` : `
+      ${imgSrc ? `<img src="${imgSrc}" alt="WhatsApp conversation with ${w.name}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}
+      <div class="wa-fallback"${imgSrc ? " hidden" : ""}>
         <div class="wa-hd"><span>${w.name}</span><span>online</span></div>
         <div class="wa-bd">
           <div class="wa-in">${w.in1}</div>
-          ${w.out1 ? `<div class="wa-out">${w.out1}</div>` : ""}
-          ${w.in2 ? `<div class="wa-in">${w.in2}</div>` : ""}
-        </div>`}
+        </div>
+      </div>
     </div>
     <div class="wa-meta"><span class="tag">${w.badge}</span><span class="mut" style="font-size:.75rem">Zoom ↗</span></div>
   </button>`;
@@ -1012,38 +969,20 @@ $("#wa").innerHTML = CONFIG.waProof.map((w, i) => {
 $$("#wa .wa-card").forEach(b => b.onclick = () => {
   const w = CONFIG.waProof[b.dataset.i];
   const imgSrc = safeUrl(w.img);
-  openM(`<h3>${w.name}</h3><p class="mut">${w.badge}</p>${imgSrc ? `<img class="modal-img" src="${imgSrc}" alt="${w.name}">` : b.querySelector(".wa-shot").outerHTML}`);
+  const liveImg = b.querySelector("img");
+  const loaded = imgSrc && liveImg && !liveImg.hidden;
+  openM(`<h3>${w.name}</h3><p class="mut">${w.badge}</p>${loaded ? `<img class="modal-img" src="${imgSrc}" alt="${w.name}">` : b.querySelector(".wa-fallback").outerHTML}`);
 });
 
-/* Services, System Tabs, Comparison, FAQ */
+/* Complete Growth Ecosystem */
 $("#svc").innerHTML = CONFIG.svc.map((s, i) => `<details class="sv" ${i == 0 ? "open" : ""}><summary>${s[0]}</summary><p>${s[1]}</p><small>${s[2]}</small></details>`).join("");
-$("#cmp").innerHTML = CONFIG.cmp.map(r => `<tr><th scope="row">${r[0]}</th><td class="mut">${r[1]}</td><td>${r[2]}</td></tr>`).join("");
-$("#faq").innerHTML = CONFIG.faq.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
 
-const tb = $("#tabs");
-tb.innerHTML = CONFIG.stages.map((s, i) => `<button class="tab" role="tab" aria-selected="${i == 0}" data-i="${i}">Stage 0${i + 1} — ${s[0]}</button>`).join("");
-function stage(i) {
-  $$(".tab", tb).forEach((t, j) => t.setAttribute("aria-selected", j == i));
-  const s = CONFIG.stages[i];
-  $("#panel").innerHTML = `<h3>${s[0]}</h3><p>${s[1]}</p><div class="pg"><i style="width:${(i + 1) / 6 * 100}%"></i></div>`;
-}
-tb.onclick = e => { const b = e.target.closest(".tab"); if (b) stage(+b.dataset.i); };
-stage(0);
-
-/* Before / After Slider */
-const bi = $("#ba input"), bf = $("#ba .bf");
-bi.oninput = () => { bf.style.clipPath = `inset(0 ${100 - bi.value}% 0 0)`; $("#baL").style.left = bi.value + "%"; };
-
-/* Intersection Observer + Count-up + Kinetic Splits */
+/* Intersection Observer + Kinetic Splits */
 document.documentElement.classList.add("js-ready");
 const rm2 = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const t = e.target; t.classList.add("in"); io.unobserve(t);
-  $$("[data-n]", t).forEach(n => {
-    const v = +n.dataset.n, s = n.dataset.s;
-    let k = 0; const f = () => { k = Math.min(1, k + .045); n.textContent = Math.round(v * k) + s; if (k < 1) requestAnimationFrame(f); }; f();
-  });
 }), { threshold: .08, rootMargin: "0px 0px -30px 0px" });
 
 function split(el, c) {
@@ -1076,14 +1015,11 @@ const fill = () => {
 fill();
 
 $$(".rv,#stats,#fn").forEach(e => io.observe(e));
-$$(".st>div,.wk>div,.pills>span,.tl li,.wa-card,.fit li").forEach(e => {
+$$(".st>div,.wk>div,.pills>span,.wa-card,.ins-card").forEach(e => {
   e.classList.add("rv");
   e.style.transitionDelay = [...e.parentNode.children].indexOf(e) * 55 + "ms";
   io.observe(e);
 });
-if (rm2) {
-  $$("[data-n]").forEach(n => n.textContent = n.dataset.n + n.dataset.s);
-}
 
 /* Horizontal Scroller Arrow Controls + Mouse Drag */
 $$(".sc").forEach(sc => {
@@ -1111,7 +1047,7 @@ document.addEventListener("keydown", e => {
   const f = $$("button,a[href],input", md).filter(x => !x.disabled);
   if (!f.length) return;
   if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
-  else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+  else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
 });
 
 /* Sticky Mobile Bar & Scroll Parallax */

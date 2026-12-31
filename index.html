@@ -158,14 +158,17 @@ a,button,summary{min-height:44px}
 .rl{display:flex;flex-direction:column;flex:0 0 min(320px,84vw);height:560px;border-radius:22px;background:#0B1220;color:#fff;position:relative;overflow:hidden;box-shadow:0 24px 50px -24px rgba(11,18,32,.45);border:1px solid #26344f;transition:transform .25s,border-color .25s;-webkit-user-select:none;user-select:none}
 .rl.in:hover{transform:translateY(-4px);border-color:var(--or)}
 .rl-media{position:relative;flex:1;width:100%;background:#050911;overflow:hidden}
-.rl-media iframe{width:100%;height:calc(100% + 54px);border:0;display:block}
+.rl-media iframe{position:absolute;top:0;left:0;width:100%;height:calc(100% + 52px);border:0;display:block}
+.rl-media::after{display:none}
 .rl-media video{width:100%;height:100%;border:0;display:block;object-fit:cover}
-.rl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#0B1220;border-top:1px solid #1E2C45;flex-shrink:0}
+.rl-foot{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#0B1220;border-top:1px solid #1E2C45;flex-shrink:0}
 .rl-foot-meta b{display:block;font-size:1.15rem;line-height:1.1;color:#fff}
 .rl-foot-meta span{font-size:.74rem;color:#9AA4B5}
 .rl-modal-frame{width:min(420px,92vw);height:82vh;max-height:820px;border-radius:16px;overflow:hidden;background:#050911;border:1px solid #26344f;margin:0 auto;position:relative}
-.rl-modal-frame iframe{width:100%;height:calc(100% + 54px);border:0;display:block}
+.rl-modal-frame iframe{position:absolute;top:0;left:0;width:100%;height:calc(100% + 52px);border:0;display:block}
+.rl-modal-frame::after{display:none}
 .rl-modal-frame video{width:100%;height:100%;border:0;display:block;object-fit:contain}
+
 
 /* First 30 Days Funnel */
 .fn{display:grid;gap:10px;margin:34px 0}
@@ -419,7 +422,7 @@ const CONFIG = {
     { title: "Reel Insights #6", metric: "Instagram Insights", tag: "Tap / Hold", img: "ig6.webp" }
   ],
 
-  // 5. ACTIVE PORTFOLIO PROFILES (Avatars auto-imported via @handle)
+    // 5. ACTIVE PORTFOLIO PROFILES (Local avatars: pf1.webp to pf10.webp)
   clients: [
     {
       n: "Charanjit",
@@ -429,7 +432,7 @@ const CONFIG = {
       b: 286000,
       t: "Still Growing",
       sv: "Personal Branding, Viral Reels, Lead Growth",
-      avatar: "",
+      avatar: "pf1.webp",
       url: "https://www.instagram.com/charanjit.fit.coach?fqnt=M3dwc2Z6d2NkbXA2",
       series: [5000, 18000, 42000, 88000, 145000, 210000, 252000, 286000]
     },
@@ -441,7 +444,7 @@ const CONFIG = {
       b: 9000,
       t: "Still Growing",
       sv: "Personal Branding, Reels, Lead Generation",
-      avatar: "",
+      avatar: "pf2.webp",
       url: "https://www.instagram.com/coach_khushbudhruv?cnvx=MTZsb3VkdW10dDFpMA==",
       series: [4000, 4600, 5300, 6100, 6900, 7700, 8400, 9000]
     },
@@ -453,7 +456,7 @@ const CONFIG = {
       b: 5800,
       t: "Still Growing",
       sv: "Personal Branding, Viral Reels, Leads",
-      avatar: "",
+      avatar: "pf3.webp",
       url: "https://www.instagram.com/wetransformlives?evlk=cGFxeTM3NDluM3Fr",
       series: [200, 550, 1100, 1900, 2900, 3900, 4900, 5800]
     },
@@ -465,7 +468,7 @@ const CONFIG = {
       b: 3600,
       t: "Still Growing",
       sv: "Reels Strategy, Profile Growth, Leads",
-      avatar: "",
+      avatar: "pf4.webp",
       url: "https://www.instagram.com/stayfitwithaarush?avpt=MWx3cmlnYW9wODV2cA==",
       series: [400, 750, 1200, 1700, 2200, 2750, 3200, 3600]
     },
@@ -477,7 +480,7 @@ const CONFIG = {
       b: 3000,
       t: "Still Growing",
       sv: "Content Strategy, Social Growth, Leads",
-      avatar: "",
+      avatar: "pf5.webp",
       url: "https://www.instagram.com/rishabhhealthcoach?dmpr=MWJ1MDZnemh5YTlwcA==",
       series: [900, 1150, 1450, 1750, 2100, 2450, 2750, 3000]
     },
@@ -489,7 +492,7 @@ const CONFIG = {
       b: 2000,
       t: "Still Growing",
       sv: "Personal Branding, Reels & Funnel",
-      avatar: "",
+      avatar: "pf6.webp",
       url: "https://www.instagram.com/coachpragnesh?evlk=YmFqcmhscnR6ZG45",
       series: [400, 600, 820, 1080, 1320, 1580, 1800, 2000]
     },
@@ -501,7 +504,7 @@ const CONFIG = {
       b: 1000,
       t: "Still Growing",
       sv: "Branding, Reels & Lead Pipeline",
-      avatar: "",
+      avatar: "pf7.webp",
       url: "https://www.instagram.com/nishikawellness?avpt=djRvMHZ0d3Zsc250",
       series: [200, 300, 410, 520, 640, 760, 890, 1000]
     },
@@ -513,7 +516,7 @@ const CONFIG = {
       b: 350,
       t: "Still Growing",
       sv: "Zero-to-Hero Profile Launch",
-      avatar: "",
+      avatar: "pf8.webp",
       url: "https://www.instagram.com/yourcoachaditi?knvt=MXNjaWQybDU5eW52Ng==",
       series: [10, 35, 70, 120, 175, 235, 295, 350]
     },
@@ -525,7 +528,7 @@ const CONFIG = {
       b: null,
       t: "Coming Soon",
       sv: "Coming Soon",
-      avatar: "",
+      avatar: "pf9.webp",
       url: "https://www.instagram.com/laveena_ki_duniyaa?bqrl=eHlmdWhybGE5dDYz",
       series: []
     },
@@ -537,11 +540,12 @@ const CONFIG = {
       b: null,
       t: "Coming Soon",
       sv: "Coming Soon",
-      avatar: "",
+      avatar: "pf10.webp",
       url: "https://www.instagram.com/fitwithmadhurimanmit?cnvx=MXFqdDUzcjVvcWhqbg==",
       series: []
     }
   ],
+
 
   // 6. Viral Reels Showcase — Embedded directly inside the website
   // NOTE: Har reel ka exact views count `views` mein update karein (optional `video: "reel1.mp4"` agar local MP4 lagana ho)
